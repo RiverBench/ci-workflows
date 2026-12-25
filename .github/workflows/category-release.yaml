@@ -2,6 +2,10 @@ name: "Release"
 on:
   workflow_call: {}
 
+env:
+  # Without a token, the GitHub API rate limit is very low
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   wait:
     uses: RiverBench/ci-workflows/.github/workflows/wait-for-rate-limit.yaml@main

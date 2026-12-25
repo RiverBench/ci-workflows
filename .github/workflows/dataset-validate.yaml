@@ -2,6 +2,10 @@ name: "Validate"
 on:
   workflow_call: {}
 
+env:
+  # Without a token, the GitHub API rate limit is very low
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   validate:
     name: "Validate dataset"
@@ -18,7 +22,7 @@ jobs:
 
       - name: "Fetch source release info"
         run: |
-          wget -O release.json "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/source"
+          wget --header="Authorization: Bearer ${GH_TOKEN}" -O release.json "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/source"
 
       - name: "Checkout schema repository"
         uses: actions/checkout@v7
