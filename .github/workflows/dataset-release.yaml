@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: "Checkout dataset repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: dataset
 
@@ -27,7 +27,7 @@ jobs:
 
       - name: Check if the packaged dataset is cached
         id: cache-dataset-restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           lookup-only: true
           path: package_out
@@ -46,7 +46,7 @@ jobs:
 
       - name: Save the packaged dataset in cache
         id: cache-dataset-save
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         if: steps.cache-dataset-restore.outputs.cache-hit != 'true'
         with:
           path: package_out
@@ -62,13 +62,13 @@ jobs:
     steps:
       - name: Restore packaged dataset from cache
         id: cache-dataset-restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: package_out
           key: ${{ needs.package.outputs.package-key }}
 
       - name: "Checkout dataset repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: dataset
 
@@ -79,13 +79,13 @@ jobs:
           mv package_out/*.gz release
 
       - name: Fetch the schema repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: 'RiverBench/schema'
           path: schema
 
       - name: "Restore CI cache"
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ./.ci-cache
           key: ci-cache-???
@@ -100,13 +100,13 @@ jobs:
           tar -czf release/docs.tar.gz -C doc_out/docs .
 
       - name: "Save CI cache"
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ./.ci-cache
           key: ci-cache-${{ hashFiles('./.ci-cache/**') }}
 
       - name: Upload README.md artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: readme
           path: doc_out/README.md
@@ -131,7 +131,7 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - name: "Trigger repository_dispatch"
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT_DOC_REPO_HOOKS }}
           repository: RiverBench/riverbench.github.io
@@ -145,15 +145,15 @@ jobs:
     permissions: write-all
     steps:
       - name: "Checkout dataset repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore README.md
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: readme
 
       - name: Commit changes
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@v11
         with:
           message: 'Automatic update of README.md'
           default_author: github_actions
@@ -166,7 +166,7 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - name: "Trigger repository_dispatch"
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT_MAIN_REPO_HOOKS }}
           repository: RiverBench/RiverBench
@@ -182,7 +182,7 @@ jobs:
         category: [flat, stream]
     steps:
       - name: "Trigger repository_dispatch"
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT_DATASET_CAT_REPO_HOOKS }}
           repository: 'RiverBench/category-${{ matrix.category }}'
@@ -199,13 +199,13 @@ jobs:
     steps:
       - name: Restore packaged dataset from cache
         id: cache-dataset-restore
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: package_out
           key: ${{ needs.package.outputs.package-key }}
 
       - name: "Checkout dataset repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: dataset
 
@@ -216,7 +216,7 @@ jobs:
           mv package_out/*.gz release
 
       - name: Fetch the schema repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: 'RiverBench/schema'
           path: schema
@@ -224,7 +224,7 @@ jobs:
       # Only restore the CI cache, don't save it.
       # We won't be releasing the same tag again anyway.
       - name: "Restore CI cache"
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ./.ci-cache
           key: ci-cache-???
@@ -256,7 +256,7 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - name: "Trigger repository_dispatch"
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT_DOC_REPO_HOOKS }}
           repository: RiverBench/riverbench.github.io
