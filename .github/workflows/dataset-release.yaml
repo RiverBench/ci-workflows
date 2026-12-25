@@ -2,6 +2,10 @@ name: "Release"
 on:
   workflow_call: {}
 
+env:
+  # Without a token, the GitHub API rate limit is very low
+  GH_TOKEN: ${{ github.token }}
+
 jobs:
   package:
     name: "Package dataset"
@@ -22,7 +26,7 @@ jobs:
 
       - name: "Fetch source release info"
         run: |
-          wget -O release.json "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/source"
+          wget --header="Authorization: Bearer ${GH_TOKEN}" -O release.json "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/tags/source"
           grep 'node_id' release.json > release_keys.txt
 
       - name: Check if the packaged dataset is cached
