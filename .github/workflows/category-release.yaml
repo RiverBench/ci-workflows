@@ -25,24 +25,24 @@ jobs:
 
     steps:
       - name: "Checkout category repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: category
 
       - name: Fetch the schema repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: 'RiverBench/schema'
           path: schema
 
       - name: Fetch the main repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: 'RiverBench/RiverBench'
           path: main
 
       - name: "Restore CI cache"
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ./.ci-cache
           key: ci-cache-???
@@ -68,14 +68,14 @@ jobs:
 
       - name: "Save CI cache"
         if: github.ref == 'refs/heads/main'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ./.ci-cache
           key: ci-cache-${{ hashFiles('./.ci-cache/**') }}
 
       - name: Upload the README artifact
         if: github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: readme
           path: README.md
@@ -115,7 +115,7 @@ jobs:
     steps:
       - name: "Trigger repository_dispatch (dev release)"
         if: github.ref == 'refs/heads/main'
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT_DOC_REPO_HOOKS }}
           repository: RiverBench/riverbench.github.io
@@ -124,7 +124,7 @@ jobs:
 
       - name: "Trigger repository_dispatch (tagged release)"
         if: github.ref != 'refs/heads/main'
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT_DOC_REPO_HOOKS }}
           repository: RiverBench/riverbench.github.io
@@ -139,15 +139,15 @@ jobs:
     permissions: write-all
     steps:
       - name: "Checkout category repository"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore README.md
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: readme
 
       - name: Commit changes
-        uses: EndBug/add-and-commit@v9
+        uses: EndBug/add-and-commit@v11
         with:
           message: 'Automatic update of README.md'
           default_author: github_actions
@@ -160,7 +160,7 @@ jobs:
     runs-on: "ubuntu-latest"
     steps:
       - name: "Trigger repository_dispatch"
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@v4
         with:
           token: ${{ secrets.PAT_MAIN_REPO_HOOKS }}
           repository: RiverBench/RiverBench
